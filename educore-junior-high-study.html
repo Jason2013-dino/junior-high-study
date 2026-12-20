@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10233f">
+<title>EDUCORE｜國中全科學習整理</title>
+<style>
+:root{--navy:#10233f;--blue:#3478f6;--bg:#f4f7fb;--ink:#17243a;--muted:#6b7890;--line:#e3e9f2;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:linear-gradient(120deg,#10233f,#1b477c);color:white;padding:34px max(22px,calc((100% - 1180px)/2)) 30px}
+.brand{font-size:13px;letter-spacing:2px;color:#b9d3ff;font-weight:800}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;max-width:1180px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);margin:10px 0 8px}.hero p{margin:0;color:#d4e2f7;line-height:1.7}.hero-tag{border:1px solid #6b91c7;background:#ffffff12;border-radius:14px;padding:12px 16px;white-space:nowrap;font-size:13px}
+main{max-width:1180px;margin:26px auto;padding:0 20px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:white;padding:14px;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #18375b08}
+input,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;color:var(--ink)}input{flex:1;min-width:220px}select{min-width:140px}.hint{font-size:12px;color:var(--muted);margin:12px 3px 22px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:20px}.side{align-self:start;position:sticky;top:16px;background:white;border:1px solid var(--line);border-radius:16px;padding:14px}.side b{display:block;margin:4px 8px 12px}.side button{width:100%;text-align:left;border:0;background:transparent;padding:10px;border-radius:9px;color:#43516a;cursor:pointer;font:inherit}.side button.active,.side button:hover{background:#edf4ff;color:#185bc6;font-weight:700}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 14px}.section-head h2{margin:0;font-size:22px}.count{font-size:12px;color:var(--muted)}
+.subject{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 5px 20px #18375b06}
+.subject summary{list-style:none;display:flex;align-items:center;gap:13px;padding:17px;cursor:pointer}.subject summary::-webkit-details-marker{display:none}.subject summary:hover{background:#fbfcff}
+.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#edf4ff}.subject-title{font-weight:800;font-size:17px}.subject-sub{font-size:12px;color:var(--muted);margin-top:3px}.chev{margin-left:auto;color:#8794a8;transition:.2s}details[open] .chev{transform:rotate(180deg)}
+.units{border-top:1px solid var(--line);padding:16px 18px 19px}.grade-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.grade-tabs button{border:1px solid var(--line);background:white;color:#52617a;border-radius:9px;padding:7px 12px;cursor:pointer}.grade-tabs button.active{background:#eaf2ff;color:#155bc5;border-color:#c9dcff;font-weight:700}
+.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.unit{border:1px solid #e8edf5;border-radius:12px;padding:13px;background:#fcfdff}.unit h4{font-size:13px;margin:0 0 8px;color:#245ca9}.unit ul{margin:0;padding-left:18px;color:#4e5d74;font-size:13px;line-height:1.85}
+.note{background:#eef5ff;border:1px solid #d8e7ff;border-radius:13px;padding:14px 16px;color:#355477;font-size:13px;line-height:1.75;margin-top:18px}
+.empty{display:none;text-align:center;padding:40px;color:var(--muted);background:white;border:1px solid var(--line);border-radius:14px}
+footer{text-align:center;color:#8792a5;font-size:12px;padding:30px 15px 40px}
+@media(max-width:760px){.hero{display:block}.hero-tag{display:inline-block;margin-top:18px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;gap:5px;overflow:auto}.side b{display:none}.side button{white-space:nowrap;width:auto}.unit-grid{grid-template-columns:1fr}.toolbar{align-items:stretch}select{flex:1}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div><div class="brand">EDUCORE · SMART LEARNING</div><h1>國中全科學習整理</h1><p>把七、八、九年級的五大科目整理成清楚的知識地圖。<br>搜尋單元、切換年級，快速找到要複習的內容。</p></div>
+  <div class="hero-tag">七年級 · 八年級 · 九年級　／　五大科目</div>
+ </div>
+</header>
+<main>
+ <div class="toolbar">
+  <input id="search" type="search" placeholder="搜尋科目、單元或知識點，例如：一元一次方程式">
+  <select id="gradeFilter" aria-label="選擇年級"><option value="all">全部年級</option><option value="7">七年級</option><option value="8">八年級</option><option value="9">九年級</option></select>
+  <select id="subjectFilter" aria-label="選擇科目"><option value="all">全部科目</option><option value="chinese">國文</option><option value="english">英文</option><option value="math">數學</option><option value="science">自然</option><option value="social">社會</option></select>
+ </div>
+ <div class="hint">提示：點擊科目卡片可展開內容；年級按鈕可切換單元。課程編排會因學校、版本及學期而不同，這裡先提供通用複習架構。</div>
+ <div class="layout">
+  <nav class="side" aria-label="科目導覽"><b>科目快速導覽</b>
+   <button class="active" data-jump="all">全部科目</button><button data-jump="chinese">📖 國文</button><button data-jump="english">🔤 英文</button><button data-jump="math">➗ 數學</button><button data-jump="science">🧪 自然</button><button data-jump="social">🌏 社會</button>
+  </nav>
+  <section>
+   <div class="section-head"><h2>學科知識地圖</h2><span class="count" id="count">5 個科目</span></div>
+   <div id="subjects">
+    <details class="subject" data-subject="chinese" open>
+     <summary><span class="icon">📖</span><span><span class="subject-title">國文</span><span class="subject-sub">閱讀理解・語文知識・文學鑑賞・寫作</span></span><span class="chev">⌄</span></summary>
+     <div class="units">
+      <div class="grade-tabs"><button class="active" data-grade="7">七年級</button><button data-grade="8">八年級</button><button data-grade="9">九年級</button></div>
+      <div class="unit-grid">
+       <div class="unit" data-g="7"><h4>語文基礎</h4><ul><li>字音、字形、字義</li><li>成語與詞語運用</li><li>詞性、句型與標點</li></ul></div>
+       <div class="unit" data-g="7"><h4>閱讀與文學</h4><ul><li>記敘文、說明文、抒情文</li><li>段落大意與文章主旨</li><li>人物、場景與寫作手法</li></ul></div>
+       <div class="unit" data-g="7"><h4>古典文學入門</h4><ul><li>古詩與近體詩基本概念</li><li>淺易文言文閱讀</li><li>常見文言詞語與句意</li></ul></div>
+       <div class="unit" data-g="7"><h4>表達與寫作</h4><ul><li>修辭辨識</li><li>段落組織與摘要</li><li>生活經驗短文寫作</li></ul></div>
+       <div class="unit" data-g="8" hidden><h4>語文深化</h4><ul><li>形音義辨析與成語應用</li><li>句型、語氣與語境判讀</li><li>修辭效果比較</li></ul></div>
+       <div class="unit" data-g="8" hidden><h4>文學閱讀</h4><ul><li>古典詩詞與散文</li><li>文言文翻譯及文意理解</li><li>文章結構、觀點與論據</li></ul></div>
+       <div class="unit" data-g="8" hidden><h4>閱讀策略</h4><ul><li>跨段統整與推論</li><li>比較不同文本觀點</li><li>圖表及多文本閱讀</li></ul></div>
+       <div class="unit" data-g="8" hidden><h4>寫作表達</h4><ul><li>審題、立意與取材</li><li>論說文基本架構</li><li>描寫、敘事與抒情</li></ul></div>
+       <div class="unit" data-g="9" hidden><h4>文言文與文化</h4><ul><li>文言文語法及常見句式</li><li>古典文學流變與作家作品</li><li>文化常識與典故</li></ul></div>
+       <div class="unit" data-g="9" hidden><h4>深度閱讀</h4><ul><li>主旨、象徵及作者立場</li><li>論證方法與文本評析</li><li>跨文本整合判讀</li></ul></div>
+       <div class="unit" data-g="9" hidden><h4>應試與寫作</h4><ul><li>閱讀題型與答題策略</li><li>作文架構、論證與修訂</li><li>統整國中核心語文知識</li></ul></div>
+      </div>
+     </div>
+    </details>
+    <details class="subject" data-subject="english">
+     <summary><span class="icon">🔤</span><span><span class="subject-title">英文</span><span class="subject-sub">單字・文法・閱讀・聽力・寫作</span></span><span class="chev">⌄</span></summary>
+     <div class="units"><div class="grade-tabs"><button class="active" data-grade="7">七年級</button><button data-grade="8">八年級</button><button data-grade="9">九年級</button></div><div class="unit-grid">
+      <div class="unit" data-g="7"><h4>基礎句型</h4><ul><li>be 動詞與一般動詞</li><li>人稱代名詞、所有格</li><li>肯定句、否定句與疑問句</li></ul></div><div class="unit" data-g="7"><h4>基礎文法</h4><ul><li>名詞單複數與冠詞</li><li>現在簡單式</li><li>時間、日期、介系詞</li></ul></div><div class="unit" data-g="7"><h4>語言技能</h4><ul><li>生活情境單字</li><li>短篇對話與閱讀</li><li>基本問答及句子寫作</li></ul></div>
+      <div class="unit" data-g="8" hidden><h4>時態與句型</h4><ul><li>過去簡單式</li><li>未來式與進行式</li><li>頻率副詞及比較級</li></ul></div><div class="unit" data-g="8" hidden><h4>文法進階</h4><ul><li>助動詞與不定詞</li><li>動名詞及連接詞</li><li>There is / There are 等句型</li></ul></div><div class="unit" data-g="8" hidden><h4>閱讀與表達</h4><ul><li>段落主旨與細節</li><li>克漏字與上下文推論</li><li>短文及信件寫作</li></ul></div>
+      <div class="unit" data-g="9" hidden><h4>複合句型</h4><ul><li>被動語態</li><li>現在完成式</li><li>關係代名詞與名詞子句</li></ul></div><div class="unit" data-g="9" hidden><h4>文法統整</h4><ul><li>附加問句與間接問句</li><li>分詞及感官動詞</li><li>易混淆文法比較</li></ul></div><div class="unit" data-g="9" hidden><h4>會考能力</h4><ul><li>長篇閱讀與圖表判讀</li><li>克漏字及篇章結構</li><li>聽力理解與情境寫作</li></ul></div>
+     </div></div>
+    </details>
+    <details class="subject" data-subject="math">
+     <summary><span class="icon">➗</span><span><span class="subject-title">數學</span><span class="subject-sub">數與量・代數・函數・幾何・統計</span></span><span class="chev">⌄</span></summary>
+     <div class="units"><div class="grade-tabs"><button class="active" data-grade="7">七年級</button><button data-grade="8">八年級</button><button data-grade="9">九年級</button></div><div class="unit-grid">
+      <div class="unit" data-g="7"><h4>數與量</h4><ul><li>正負數與數線</li><li>整數、分數四則運算</li><li>指數律與科學記號</li></ul></div><div class="unit" data-g="7"><h4>代數</h4><ul><li>式子的化簡與運算</li><li>一元一次方程式</li><li>二元一次聯立方程式入門</li></ul></div><div class="unit" data-g="7"><h4>幾何與資料</h4><ul><li>線段、角與基本圖形</li><li>三角形及尺規作圖</li><li>統計圖表與資料分析</li></ul></div>
+      <div class="unit" data-g="8" hidden><h4>乘法公式與多項式</h4><ul><li>乘法公式</li><li>多項式加減乘</li><li>因式分解</li></ul></div><div class="unit" data-g="8" hidden><h4>方程式與函數</h4><ul><li>一元二次方程式</li><li>數列與規律</li><li>線型函數及圖形</li></ul></div><div class="unit" data-g="8" hidden><h4>幾何</h4><ul><li>三角形全等</li><li>平行與四邊形</li><li>尺規作圖與幾何推理</li></ul></div>
+      <div class="unit" data-g="9" hidden><h4>數與代數</h4><ul><li>平方根與根式運算</li><li>二次函數及其圖形</li><li>二次方程式應用</li></ul></div><div class="unit" data-g="9" hidden><h4>幾何</h4><ul><li>相似形與比例線段</li><li>圓形及圓周角</li><li>三角比與測量應用</li></ul></div><div class="unit" data-g="9" hidden><h4>統計與機率</h4><ul><li>統計資料判讀</li><li>機率概念與計算</li><li>跨單元應用題</li></ul></div>
+     </div></div>
+    </details>
+    <details class="subject" data-subject="science">
+     <summary><span class="icon">🧪</span><span><span class="subject-title">自然</span><span class="subject-sub">生物・理化・地球科學・實驗探究</span></span><span class="chev">⌄</span></summary>
+     <div class="units"><div class="grade-tabs"><button class="active" data-grade="7">七年級</button><button data-grade="8">八年級</button><button data-grade="9">九年級</button></div><div class="unit-grid">
+      <div class="unit" data-g="7"><h4>生物與生命</h4><ul><li>生命現象與細胞</li><li>生物體的營養與運輸</li><li>生態系及生物多樣性</li></ul></div><div class="unit" data-g="7"><h4>地球環境</h4><ul><li>地球環境與資源</li><li>天氣、氣候與水循環</li><li>環境保育</li></ul></div><div class="unit" data-g="7"><h4>科學探究</h4><ul><li>觀察、假設與實驗</li><li>變因控制與數據紀錄</li><li>表格及圖表判讀</li></ul></div>
+      <div class="unit" data-g="8" hidden><h4>物質與化學</h4><ul><li>物質組成與性質</li><li>原子、分子與元素</li><li>化學反應及質量關係</li></ul></div><div class="unit" data-g="8" hidden><h4>力與運動</h4><ul><li>位置、速度與加速度</li><li>力、摩擦力與平衡</li><li>功、能與簡單機械</li></ul></div><div class="unit" data-g="8" hidden><h4>波與熱</h4><ul><li>聲音與波動</li><li>光的反射與折射</li><li>溫度、熱量與熱傳播</li></ul></div>
+      <div class="unit" data-g="9" hidden><h4>電與磁</h4><ul><li>電流、電壓與電阻</li><li>串聯與並聯電路</li><li>磁場與電磁現象</li></ul></div><div class="unit" data-g="9" hidden><h4>化學統整</h4><ul><li>酸、鹼與鹽</li><li>氧化還原與反應類型</li><li>化學式及反應式判讀</li></ul></div><div class="unit" data-g="9" hidden><h4>地球與天文</h4><ul><li>板塊運動與地質作用</li><li>天體運動及太陽系</li><li>氣候變遷與環境議題</li></ul></div>
+     </div></div>
+    </details>
+    <details class="subject" data-subject="social">
+     <summary><span class="icon">🌏</span><span><span class="subject-title">社會</span><span class="subject-sub">歷史・地理・公民・圖表判讀</span></span><span class="chev">⌄</span></summary>
+     <div class="units"><div class="grade-tabs"><button class="active" data-grade="7">七年級</button><button data-grade="8">八年級</button><button data-grade="9">九年級</button></div><div class="unit-grid">
+      <div class="unit" data-g="7"><h4>歷史基礎</h4><ul><li>史前時代與早期文明</li><li>臺灣史重要發展</li><li>時間軸與史料判讀</li></ul></div><div class="unit" data-g="7"><h4>地理基礎</h4><ul><li>地圖、座標與比例尺</li><li>地形、氣候與水文</li><li>人口與聚落</li></ul></div><div class="unit" data-g="7"><h4>公民基礎</h4><ul><li>個人、家庭與社會</li><li>團體生活與社會規範</li><li>權利、責任與基本法律</li></ul></div>
+      <div class="unit" data-g="8" hidden><h4>歷史發展</h4><ul><li>中國歷史重要朝代與變遷</li><li>世界文明與交流</li><li>近代化及歷史事件因果</li></ul></div><div class="unit" data-g="8" hidden><h4>區域地理</h4><ul><li>世界各區域自然環境</li><li>產業、人口與都市發展</li><li>全球化與區域互動</li></ul></div><div class="unit" data-g="8" hidden><h4>公民與經濟</h4><ul><li>市場、供需與價格</li><li>政府職能與公共利益</li><li>媒體識讀及社會參與</li></ul></div>
+      <div class="unit" data-g="9" hidden><h4>近現代歷史</h4><ul><li>近代世界重要變革</li><li>臺灣近現代歷史</li><li>戰爭、民主化與國際關係</li></ul></div><div class="unit" data-g="9" hidden><h4>全球地理議題</h4><ul><li>人口移動與都市化</li><li>產業、貿易及全球連結</li><li>永續發展與環境問題</li></ul></div><div class="unit" data-g="9" hidden><h4>政治與法律</h4><ul><li>民主政治與政府組織</li><li>法律制度與基本權利</li><li>國際社會及公民參與</li></ul></div>
+     </div></div>
+    </details>
+   </div>
+   <div class="empty" id="empty">找不到符合條件的內容，請試試其他關鍵字或篩選條件。</div>
+   <div class="note"><strong>課程使用提醒</strong><br>本網站是國中五大科的通用整理索引，不代表特定出版社的完整課本目錄。各校進度、上下學期分配及版本可能不同。正式複習時，請搭配學校課本、教師進度與最新課綱；後續可逐單元補上詳細講義、例題、練習題及解析。</div>
+  </section>
+ </div>
+</main>
+<footer>EDUCORE · AI SMART LEARNING PLATFORM　｜　國中七至九年級學習整理</footer>
+<script>
+const subjectNames={chinese:"國文",english:"英文",math:"數學",science:"自然",social:"社會"};
+const cards=[...document.querySelectorAll(".subject")], search=document.getElementById("search"), gradeFilter=document.getElementById("gradeFilter"), subjectFilter=document.getElementById("subjectFilter");
+let activeGrade={chinese:"7",english:"7",math:"7",science:"7",social:"7"};
+function setGrade(card,g){const key=card.dataset.subject;activeGrade[key]=g;card.querySelectorAll(".grade-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.grade===g));card.querySelectorAll(".unit").forEach(u=>u.hidden=u.dataset.g!==g)}
+cards.forEach(card=>{card.querySelectorAll(".grade-tabs button").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();setGrade(card,btn.dataset.grade);filter()}));setGrade(card,"7")});
+function filter(){const q=search.value.trim().toLowerCase(),g=gradeFilter.value,s=subjectFilter.value;let visible=0;
+cards.forEach(card=>{const subjectOK=s==="all"||card.dataset.subject===s;const textOK=!q||card.innerText.toLowerCase().includes(q);const gradeOK=g==="all"||[...card.querySelectorAll('.unit')].some(u=>u.dataset.g===g&&u.innerText.toLowerCase().includes(q));const show=subjectOK&&textOK&&gradeOK;card.style.display=show?"":"none";if(show){visible++;if(g!=="all")setGrade(card,g);else if(q){let matching=card.querySelectorAll(".unit");matching.forEach(u=>u.hidden=!u.innerText.toLowerCase().includes(q));}else setGrade(card,activeGrade[card.dataset.subject]);}});document.getElementById("count").textContent=visible+" 個科目";document.getElementById("empty").style.display=visible?"none":"block"}
+search.addEventListener("input",filter);gradeFilter.addEventListener("change",filter);subjectFilter.addEventListener("change",filter);
+document.querySelectorAll("[data-jump]").forEach(btn=>btn.addEventListener("click",()=>{const key=btn.dataset.jump;subjectFilter.value=key;document.querySelectorAll("[data-jump]").forEach(x=>x.classList.toggle("active",x===btn));filter();if(key!=="all"){const card=cards.find(c=>c.dataset.subject===key);card.open=true;card.scrollIntoView({behavior:"smooth",block:"start"})}}));
+</script>
+</body>
+</html>
